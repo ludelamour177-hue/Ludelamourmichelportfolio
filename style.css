@@ -421,8 +421,9 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--ff-serif);
   font-size: 1.2rem;
   color: var(--navy);
+  line-height: 1.4;
 }
-.competency-card p { font-size: .9rem; color: var(--gray-text); }
+.competency-card p { font-size: .9rem; color: var(--gray-text); line-height: 1.85; }
 .comp-cta {
   font-size: .8rem;
   font-weight: 700;
@@ -485,6 +486,22 @@ a { color: inherit; text-decoration: none; }
 .modal-section ul{ padding-left: 1.25rem; }
 .modal-section li{ margin-bottom: .35rem; }
 .modal-divider  { border: none; border-top: 1px solid var(--gray-mid); margin: 1.5rem 0; }
+.modal-pdf-wrap {
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: .75rem;
+  background: var(--gray-lt);
+}
+.modal-pdf-frame { width: 100%; height: 60vh; min-height: 360px; border: none; display: block; }
+.modal-pdf-link {
+  display: inline-block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .04em;
+}
+.modal-pdf-link:hover { color: var(--navy); }
 
 /* =====================================================
    4. PUBLICATIONS
@@ -509,11 +526,41 @@ a { color: inherit; text-decoration: none; }
 .pub-item:last-child { border-bottom: none; }
 .pub-placeholder { color: var(--gray-text); font-style: italic; }
 
+/* Book Feature */
+.book-feature {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.book-cover-wrap { flex-shrink: 0; }
+.book-cover {
+  width: 200px;
+  max-width: 40vw;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+.book-title {
+  font-family: var(--ff-serif);
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: .5rem;
+  line-height: 1.3;
+}
+.book-author { color: var(--gray-text); font-size: 1rem; }
+@media (max-width: 600px) {
+  .book-feature { flex-direction: column; text-align: center; }
+}
+
 /* =====================================================
    5. CV
    ===================================================== */
 .cv-section { background: var(--white); }
-.cv-download-wrap { text-align: center; margin-bottom: 3.5rem; }
+.cv-download-wrap { text-align: center; margin-top: 3rem; margin-bottom: 3.5rem; }
 .cv-preview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

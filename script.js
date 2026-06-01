@@ -7,6 +7,7 @@ const competencies = {
   1: {
     number: '01',
     title: 'Leadership and the Self',
+    pdf: 'competency-1.pdf',
     reflection: `This competency has invited me to interrogate the interior landscape of my own leadership — examining how personal history, cultural identity, and spiritual formation shape the way I lead. Through critical self-reflection and engagement with leadership theory, I have come to understand that authentic leadership begins with the courage to know and name oneself. As a Haitian-American woman and educator, my identity is not incidental to my leadership; it is foundational to it. The T.I.F.I. framework emerged from this very conviction.`,
     evidence: [
       'Leadership Philosophy Paper — [Title Placeholder]',
@@ -21,6 +22,7 @@ const competencies = {
   2: {
     number: '02',
     title: 'Leadership with Others',
+    pdf: 'competency-2.pdf',
     reflection: `Leadership is inherently relational, and this competency challenged me to examine the quality and intentionality of my relationships as a leader. I explored frameworks for collaborative leadership, conflict transformation, cross-cultural communication, and trust-building — all of which are essential to leading across difference with integrity and care. The mentorship relationships I cultivated with adolescent girls through T.I.F.I. were powerful sites for practicing this competency in real time.`,
     evidence: [
       'Group Leadership Project — [Title Placeholder]',
@@ -35,6 +37,7 @@ const competencies = {
   3: {
     number: '03',
     title: 'Leadership through Organizations',
+    pdf: 'competency-3.pdf',
     reflection: `This competency expanded my understanding of how leadership operates within and across institutional structures, systems, and cultures. I examined theories of organizational change, cultural dynamics in educational institutions, and the ways systemic inequities shape leadership possibilities for marginalized communities. This perspective deepened my commitment to leading in ways that disrupt rather than reinforce unjust organizational norms.`,
     evidence: [
       'Organizational Analysis Paper — [Title Placeholder]',
@@ -49,6 +52,7 @@ const competencies = {
   4: {
     number: '04',
     title: 'Leadership and Research',
+    pdf: 'competency-4.pdf',
     reflection: `This competency grounded my practice in scholarly inquiry and evidence-based decision-making. I engaged qualitative and participatory research methodologies, and learned to approach research not as a neutral act but as a political and ethical one — particularly when researching within and for marginalized communities. My doctoral project is the fullest expression of this competency: research designed with, not just about, the participants it serves.`,
     evidence: [
       'Doctoral Project Research Design — T.I.F.I. Program Evaluation',
@@ -63,6 +67,7 @@ const competencies = {
   5: {
     number: '05',
     title: 'Leadership and Self-Care',
+    pdf: 'competency-5.pdf',
     reflection: `This competency was, in many ways, the most countercultural — challenging dominant narratives that equate leadership effectiveness with self-sacrifice and overextension. I explored frameworks for sustainable leadership, sabbath rhythms, somatic awareness, and faith-based practices of renewal. For leaders from marginalized communities who are often expected to give beyond their capacity, self-care is not a luxury; it is a form of resistance and an act of leadership.`,
     evidence: [
       'Personal Self-Care Plan and Reflection — [Artifact Placeholder]',
@@ -85,34 +90,16 @@ function openModal(id) {
   const c = competencies[id];
   if (!c) return;
 
-  const artifactItems = c.evidence.map(e => `<li>${e}</li>`).join('');
+  const paperBlock = c.pdf ? `
+    <div class="modal-pdf-wrap">
+      <iframe class="modal-pdf-frame" src="${c.pdf}#view=FitH" title="${c.title} — Competency Paper"></iframe>
+    </div>
+    <a href="${c.pdf}" class="modal-pdf-link" target="_blank" rel="noopener">&#11015; Open paper in a new tab</a>` : '';
 
   modalBody.innerHTML = `
     <div class="modal-comp-num">${c.number}</div>
     <h2 class="modal-comp-title">${c.title}</h2>
-
-    <div class="modal-section">
-      <h4>Reflection</h4>
-      <p>${c.reflection}</p>
-    </div>
-    <hr class="modal-divider" />
-
-    <div class="modal-section">
-      <h4>Evidence of Learning</h4>
-      <ul>${artifactItems}</ul>
-    </div>
-    <hr class="modal-divider" />
-
-    <div class="modal-section">
-      <h4>Leadership Application</h4>
-      <p>${c.application}</p>
-    </div>
-    <hr class="modal-divider" />
-
-    <div class="modal-section">
-      <h4>Continuing Growth</h4>
-      <p>${c.growth}</p>
-    </div>
+    ${paperBlock}
   `;
 
   overlay.classList.add('open');
