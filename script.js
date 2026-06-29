@@ -133,6 +133,39 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
 });
 
+/* ── Synthesis Modal ── */
+const synthOverlay = document.getElementById('synthesisModal');
+const synthClose   = document.getElementById('synthModalClose');
+const openSynth    = document.getElementById('openSynthesis');
+
+if (openSynth) {
+  openSynth.addEventListener('click', () => {
+    synthOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    synthClose.focus();
+  });
+}
+if (synthClose) {
+  synthClose.addEventListener('click', () => {
+    synthOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+}
+if (synthOverlay) {
+  synthOverlay.addEventListener('click', e => {
+    if (e.target === synthOverlay) {
+      synthOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && synthOverlay && synthOverlay.classList.contains('open')) {
+    synthOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
 /* ── Mobile Nav Toggle ── */
 const navToggle = document.getElementById('navToggle');
 const navLinks  = document.getElementById('navLinks');
